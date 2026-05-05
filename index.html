@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bate-Papo Zona Oeste - RJ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --secondary: #34a853;
+            --accent: #fbbc04;
+            --danger: #ea4335;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-light: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-screen::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(26,115,232,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .login-box {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-box h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.875rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(26,115,232,0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .neighborhoods-preview {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .neighborhood-tag {
+            background: var(--surface-light);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* ===== CHAT SCREEN ===== */
+        .chat-screen {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .chat-screen.active {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .user-details h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .user-details span {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .neighborhoods-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .neighborhoods-list h4 {
+            padding: 1rem 0.75rem 0.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .neighborhood-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 0.75rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+            position: relative;
+        }
+
+        .neighborhood-item:hover {
+            background: var(--surface-light);
+        }
+
+        .neighborhood-item.active {
+            background: rgba(26,115,232,0.15);
+            border-left: 3px solid var(--primary);
+        }
+
+        .neighborhood-item.active .nb-name {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nb-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nb-icon.realengo { background: rgba(234, 67, 53, 0.15); }
+        .nb-icon.bangu { background: rgba(251, 188, 4, 0.15); }
+        .nb-icon.campo-grande { background: rgba(52, 168, 83, 0.15); }
+        .nb-icon.santa-cruz { background: rgba(26, 115, 232, 0.15); }
+
+        .nb-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nb-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nb-last {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 0.15rem;
+        }
+
+        .nb-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.4rem;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Main Chat Area */
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.875rem 1.5rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chat-header-info h2 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .chat-header-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: var(--surface-light);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Messages Area */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: var(--bg);
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        .welcome-message h3 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 80%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.own {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .message-bubble {
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .message:not(.own) .message-bubble {
+            background: var(--surface);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.own .message-bubble {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .message.own .message-meta {
+            justify-content: flex-end;
+        }
+
+        .message-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .message.own .message-author {
+            color: var(--accent);
+        }
+
+        .system-message {
+            align-self: center;
+            background: var(--surface-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0.5rem 0;
+        }
+
+        /* ===== IMAGE IN CHAT ===== */
+        .chat-image {
+            max-width: 280px;
+            max-height: 220px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            object-fit: cover;
+            display: block;
+        }
+
+        .chat-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .message.own .chat-image {
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .message:not(.own) .chat-image {
+            border: 2px solid var(--border);
+        }
+
+        .image-caption {
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            opacity: 0.9;
+        }
+
+        /* Image Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            object-fit: contain;
+            cursor: default;
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .image-modal-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ===== INPUT AREA ===== */
+        .input-area {
+            padding: 1rem 1.5rem;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .message-input {
+            flex: 1;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            font-size: 0.95rem;
+            resize: none;
+            max-height: 120px;
+            min-height: 48px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .message-input:focus {
+            border-color: var(--primary);
+        }
+
+        .message-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(26,115,232,0.3);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .attach-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            border: none;
+            background: var(--surface-light);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+        }
+
+        .attach-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Image Preview */
+        .image-preview-container {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideUp 0.2s ease;
+        }
+
+        .image-preview-container.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .image-preview-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--border);
+        }
+
+        .image-preview-info {
+            flex: 1;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .image-preview-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        /* Drag & Drop Zone */
+        .drop-zone {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 115, 232, 0.15);
+            border: 3px dashed var(--primary);
+            border-radius: 16px;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .drop-zone.active {
+            display: flex;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: var(--surface);
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            margin-left: 2.5rem;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        /* Emoji Picker */
+        .emoji-picker {
+            position: absolute;
+            bottom: 80px;
+            right: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.75rem;
+            display: none;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.25rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+
+        .emoji-picker.active {
+            display: grid;
+        }
+
+        .emoji-btn {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .emoji-btn:hover {
+            background: var(--surface-light);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--surface-light);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 100;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 99;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+
+            .chat-image {
+                max-width: 200px;
+                max-height: 160px;
+            }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="logo">💬</div>
+            <h1>Bate-Papo Zona Oeste</h1>
+            <p>Conecte-se com seu bairro. Converse com vizinhos de Realengo, Bangu, Campo Grande e Santa Cruz.</p>
+
+            <div class="input-group">
+                <label for="nickname">Seu apelido</label>
+                <input type="text" id="nickname" placeholder="Como quer ser chamado?" maxlength="20" autocomplete="off">
+            </div>
+
+            <button class="btn btn-primary" id="enterBtn">
+                <span>🚀</span> Entrar no Bate-Papo
+            </button>
+
+            <div class="neighborhoods-preview">
+                <span class="neighborhood-tag">🏘️ Realengo</span>
+                <span class="neighborhood-tag">🌴 Bangu</span>
+                <span class="neighborhood-tag">🌳 Campo Grande</span>
+                <span class="neighborhood-tag">🏖️ Santa Cruz</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div class="chat-screen" id="chatScreen">
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="avatar" id="userAvatar">?</div>
+                    <div class="user-details">
+                        <h3 id="userName">Usuário</h3>
+                        <span><span class="online-dot"></span> Online</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="neighborhoods-list">
+                <h4>Bairros</h4>
+                <div class="neighborhood-item active" data-neighborhood="realengo">
+                    <div class="nb-icon realengo">🏘️</div>
+                    <div class="nb-info">
+                        <div class="nb-name">Realengo</div>
+                        <div class="nb-last" id="last-realengo">Clique para conversar</div>
+                    </div>
+                    <div class="nb-badge" id="badge-realengo" style="display:none">0</div>
+                </div>
+                <div class="neighborhood-item" data-neighborhood="bangu">
+                    <div class="nb-icon bangu">🌴</div>
+                    <div class="nb-info">
+                        <div class="nb-name">Bangu</div>
+                        <div class="nb-last" id="last-bangu">Clique para conversar</div>
+                    </div>
+                    <div class="nb-badge" id="badge-bangu" style="display:none">0</div>
+                </div>
+                <div class="neighborhood-item" data-neighborhood="campo-grande">
+                    <div class="nb-icon campo-grande">🌳</div>
+                    <div class="nb-info">
+                        <div class="nb-name">Campo Grande</div>
+                        <div class="nb-last" id="last-campo-grande">Clique para conversar</div>
+                    </div>
+                    <div class="nb-badge" id="badge-campo-grande" style="display:none">0</div>
+                </div>
+                <div class="neighborhood-item" data-neighborhood="santa-cruz">
+                    <div class="nb-icon santa-cruz">🏖️</div>
+                    <div class="nb-info">
+                        <div class="nb-name">Santa Cruz</div>
+                        <div class="nb-last" id="last-santa-cruz">Clique para conversar</div>
+                    </div>
+                    <div class="nb-badge" id="badge-santa-cruz" style="display:none">0</div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                💬 Bate-Papo Zona Oeste RJ
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-area">
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
+                    <div class="chat-header-info">
+                        <h2 id="chatTitle">🏘️ Realengo</h2>
+                        <span id="chatSubtitle">Conectando vizinhos...</span>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="icon-btn" id="emojiToggle" title="Emojis">😊</button>
+                    <button class="icon-btn" id="clearChat" title="Limpar chat">🗑️</button>
+                </div>
+            </div>
+
+            <div class="messages-area" id="messagesArea">
+                <div class="welcome-message" id="welcomeMsg">
+                    <h3>Bem-vindo à sala do Realengo! 👋</h3>
+                    <p>Comece a conversar com seus vizinhos. Envie textos e imagens!</p>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+
+            <!-- Image Preview -->
+            <div class="image-preview-container" id="imagePreviewContainer">
+                <img class="image-preview-thumb" id="imagePreviewThumb" src="" alt="Preview">
+                <div class="image-preview-info" id="imagePreviewInfo">Imagem selecionada</div>
+                <button class="image-preview-remove" id="imagePreviewRemove" title="Remover">✕</button>
+            </div>
+
+            <div class="emoji-picker" id="emojiPicker">
+                <button class="emoji-btn">😀</button><button class="emoji-btn">😂</button><button class="emoji-btn">🥰</button><button class="emoji-btn">😎</button>
+                <button class="emoji-btn">🤔</button><button class="emoji-btn">😅</button><button class="emoji-btn">😍</button><button class="emoji-btn">🙄</button>
+                <button class="emoji-btn">😴</button><button class="emoji-btn">🤗</button><button class="emoji-btn">😱</button><button class="emoji-btn">🤩</button>
+                <button class="emoji-btn">👍</button><button class="emoji-btn">👎</button><button class="emoji-btn">👏</button><button class="emoji-btn">🙏</button>
+                <button class="emoji-btn">🔥</button><button class="emoji-btn">💯</button><button class="emoji-btn">❤️</button><button class="emoji-btn">💔</button>
+                <button class="emoji-btn">🎉</button><button class="emoji-btn">🎊</button><button class="emoji-btn">🎁</button><button class="emoji-btn">🎈</button>
+                <button class="emoji-btn">🍕</button><button class="emoji-btn">🍔</button><button class="emoji-btn">🍺</button><button class="emoji-btn">☕</button>
+                <button class="emoji-btn">🌞</button><button class="emoji-btn">🌧️</button><button class="emoji-btn">⚡</button><button class="emoji-btn">🌈</button>
+                <button class="emoji-btn">🐶</button><button class="emoji-btn">🐱</button><button class="emoji-btn">🦜</button><button class="emoji-btn">🐟</button>
+                <button class="emoji-btn">🏠</button><button class="emoji-btn">🚗</button><button class="emoji-btn">🚌</button><button class="emoji-btn">🚲</button>
+            </div>
+
+            <div class="input-area" id="inputArea">
+                <input type="file" id="fileInput" accept="image/*" style="display:none">
+                <button class="attach-btn" id="attachBtn" title="Enviar imagem">📎</button>
+                <div class="input-wrapper">
+                    <div class="drop-zone" id="dropZone">📎 Solte a imagem aqui</div>
+                    <textarea class="message-input" id="messageInput" placeholder="Digite sua mensagem..." rows="1"></textarea>
+                </div>
+                <button class="send-btn" id="sendBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <button class="image-modal-close" id="imageModalClose">✕</button>
+        <img id="imageModalImg" src="" alt="Imagem ampliada">
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon">✅</span>
+        <span id="toastText">Notificação</span>
+    </div>
+
+    <script>
+        // ===== STATE =====
+        let currentUser = null;
+        let currentNeighborhood = 'realengo';
+        let unreadCounts = { realengo: 0, bangu: 0, 'campo-grande': 0, 'santa-cruz': 0 };
+        let pendingImage = null; // { dataUrl, name, size }
+
+        const neighborhoods = {
+            realengo: { name: 'Realengo', icon: '🏘️', color: '#ea4335' },
+            bangu: { name: 'Bangu', icon: '🌴', color: '#fbbc04' },
+            'campo-grande': { name: 'Campo Grande', icon: '🌳', color: '#34a853' },
+            'santa-cruz': { name: 'Santa Cruz', icon: '🏖️', color: '#1a73e8' }
+        };
+
+        const demoUsers = ['Carlos', 'Ana', 'Pedro', 'Maria', 'João', 'Fernanda', 'Lucas', 'Juliana', 'Ricardo', 'Amanda'];
+        const demoColors = ['#ea4335', '#fbbc04', '#34a853', '#1a73e8', '#9c27b0', '#ff5722', '#00bcd4', '#e91e63'];
+
+        // ===== DOM ELEMENTS =====
+        const loginScreen = document.getElementById('loginScreen');
+        const chatScreen = document.getElementById('chatScreen');
+        const nicknameInput = document.getElementById('nickname');
+        const enterBtn = document.getElementById('enterBtn');
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        const messagesArea = document.getElementById('messagesArea');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatTitle = document.getElementById('chatTitle');
+        const chatSubtitle = document.getElementById('chatSubtitle');
+        const emojiToggle = document.getElementById('emojiToggle');
+        const emojiPicker = document.getElementById('emojiPicker');
+        const clearChat = document.getElementById('clearChat');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const toast = document.getElementById('toast');
+        const attachBtn = document.getElementById('attachBtn');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const imagePreviewThumb = document.getElementById('imagePreviewThumb');
+        const imagePreviewInfo = document.getElementById('imagePreviewInfo');
+        const imagePreviewRemove = document.getElementById('imagePreviewRemove');
+        const dropZone = document.getElementById('dropZone');
+        const inputArea = document.getElementById('inputArea');
+        const imageModal = document.getElementById('imageModal');
+        const imageModalImg = document.getElementById('imageModalImg');
+        const imageModalClose = document.getElementById('imageModalClose');
+
+        // ===== LOCAL STORAGE =====
+        function getMessages(neighborhood) {
+            const key = `chat_${neighborhood}`;
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveMessage(neighborhood, message) {
+            const messages = getMessages(neighborhood);
+            messages.push(message);
+            if (messages.length > 100) messages.shift();
+            localStorage.setItem(`chat_${neighborhood}`, JSON.stringify(messages));
+        }
+
+        function clearMessages(neighborhood) {
+            localStorage.removeItem(`chat_${neighborhood}`);
+        }
+
+        // ===== UTILS =====
+        function getAvatarColor(name) {
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) {
+                hash = name.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return demoColors[Math.abs(hash) % demoColors.length];
+        }
+
+        function formatTime(date) {
+            return new Date(date).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function showToast(text, icon = '✅') {
+            document.getElementById('toastText').textContent = text;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===== LOGIN =====
+        function enterChat() {
+            const name = nicknameInput.value.trim();
+            if (!name) {
+                nicknameInput.style.borderColor = 'var(--danger)';
+                setTimeout(() => nicknameInput.style.borderColor = '', 1000);
+                return;
+            }
+
+            currentUser = name;
+            userAvatar.textContent = name.charAt(0).toUpperCase();
+            userAvatar.style.background = `linear-gradient(135deg, ${getAvatarColor(name)}, ${getAvatarColor(name + '2')})`;
+            userName.textContent = name;
+
+            loginScreen.style.display = 'none';
+            chatScreen.classList.add('active');
+
+            loadMessages(currentNeighborhood);
+            showToast(`Bem-vindo, ${name}!`, '👋');
+
+            addSystemMessage(currentNeighborhood, `${name} entrou na sala`);
+            startDemoMessages();
+        }
+
+        enterBtn.addEventListener('click', enterChat);
+        nicknameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') enterChat();
+        });
+
+        // ===== IMAGE HANDLING =====
+        function handleImageSelect(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Selecione uma imagem válida', '⚠️');
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Imagem muito grande! Máx: 2MB', '⚠️');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                pendingImage = {
+                    dataUrl: e.target.result,
+                    name: file.name,
+                    size: file.size
+                };
+                imagePreviewThumb.src = e.target.result;
+                imagePreviewInfo.textContent = `${file.name} • ${formatBytes(file.size)}`;
+                imagePreviewContainer.classList.add('active');
+                messageInput.focus();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePendingImage() {
+            pendingImage = null;
+            imagePreviewContainer.classList.remove('active');
+            imagePreviewThumb.src = '';
+            fileInput.value = '';
+        }
+
+        attachBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleImageSelect(e.target.files[0]);
+            }
+        });
+        imagePreviewRemove.addEventListener('click', removePendingImage);
+
+        // Drag & Drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        inputArea.addEventListener('dragenter', () => dropZone.classList.add('active'));
+        inputArea.addEventListener('dragleave', (e) => {
+            if (e.relatedTarget && !inputArea.contains(e.relatedTarget)) {
+                dropZone.classList.remove('active');
+            }
+        });
+        inputArea.addEventListener('drop', (e) => {
+            dropZone.classList.remove('active');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleImageSelect(files[0]);
+            }
+        });
+
+        // Image Modal
+        function openImageModal(src) {
+            imageModalImg.src = src;
+            imageModal.classList.add('active');
+        }
+
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal || e.target === imageModalClose) {
+                imageModal.classList.remove('active');
+                imageModalImg.src = '';
+            }
+        });
+
+        // ===== MESSAGES =====
+        function createMessageElement(msg) {
+            if (msg.type === 'system') {
+                const div = document.createElement('div');
+                div.className = 'system-message';
+                div.textContent = msg.text;
+                return div;
+            }
+
+            const isOwn = msg.author === currentUser;
+            const div = document.createElement('div');
+            div.className = `message ${isOwn ? 'own' : ''}`;
+
+            const color = getAvatarColor(msg.author);
+
+            let contentHtml = '';
+
+            if (msg.image) {
+                contentHtml += `<img class="chat-image" src="${msg.image}" alt="Imagem" onclick="openImageModal('${msg.image}')">`;
+            }
+
+            if (msg.text) {
+                contentHtml += `<div class="message-bubble">${escapeHtml(msg.text)}</div>`;
+            }
+
+            div.innerHTML = `
+                <div class="message-avatar" style="background: ${color}">${msg.author.charAt(0).toUpperCase()}</div>
+                <div class="message-content">
+                    ${contentHtml}
+                    <div class="message-meta">
+                        ${!isOwn ? `<span class="message-author">${msg.author}</span>` : ''}
+                        <span>${formatTime(msg.timestamp)}</span>
+                    </div>
+                </div>
+            `;
+
+            // Re-attach click handler for images
+            const img = div.querySelector('.chat-image');
+            if (img) {
+                img.addEventListener('click', () => openImageModal(msg.image));
+            }
+
+            return div;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function addMessage(neighborhood, text, author = currentUser, type = 'user', image = null) {
+            const msg = {
+                id: Date.now() + Math.random(),
+                text: text || null,
+                author,
+                timestamp: new Date().toISOString(),
+                type,
+                image: image || null
+            };
+
+            saveMessage(neighborhood, msg);
+
+            if (neighborhood === currentNeighborhood) {
+                messagesArea.appendChild(createMessageElement(msg));
+                scrollToBottom();
+            } else {
+                unreadCounts[neighborhood]++;
+                updateBadge(neighborhood);
+            }
+
+            const previewText = image ? '📎 Imagem' : text;
+            updateLastMessage(neighborhood, previewText, author);
+        }
+
+        function addSystemMessage(neighborhood, text) {
+            addMessage(neighborhood, text, 'Sistema', 'system');
+        }
+
+        function loadMessages(neighborhood) {
+            messagesArea.innerHTML = '';
+            const messages = getMessages(neighborhood);
+
+            if (messages.length === 0) {
+                const welcome = document.createElement('div');
+                welcome.className = 'welcome-message';
+                welcome.innerHTML = `
+                    <h3>Bem-vindo à sala de ${neighborhoods[neighborhood].name}! ${neighborhoods[neighborhood].icon}</h3>
+                    <p>Comece a conversar com seus vizinhos. Envie textos e imagens! 📎</p>
+                `;
+                messagesArea.appendChild(welcome);
+            } else {
+                messages.forEach(msg => {
+                    messagesArea.appendChild(createMessageElement(msg));
+                });
+                scrollToBottom();
+            }
+
+            unreadCounts[neighborhood] = 0;
+            updateBadge(neighborhood);
+        }
+
+        function scrollToBottom() {
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function updateBadge(neighborhood) {
+            const badge = document.getElementById(`badge-${neighborhood}`);
+            if (unreadCounts[neighborhood] > 0) {
+                badge.textContent = unreadCounts[neighborhood];
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function updateLastMessage(neighborhood, text, author) {
+            const el = document.getElementById(`last-${neighborhood}`);
+            const preview = text.length > 25 ? text.substring(0, 25) + '...' : text;
+            el.textContent = `${author}: ${preview}`;
+        }
+
+        // ===== SEND MESSAGE =====
+        function sendMessage() {
+            const text = messageInput.value.trim();
+
+            if (!text && !pendingImage) return;
+
+            // Send image + text
+            if (pendingImage) {
+                addMessage(currentNeighborhood, text || null, currentUser, 'user', pendingImage.dataUrl);
+                removePendingImage();
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+
+                // Simulate reply
+                setTimeout(() => {
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        const randomUser = demoUsers[Math.floor(Math.random() * demoUsers.length)];
+                        const replies = ['Boa foto! 📸', 'Que imagem legal!', 'Show!', 'Mandou bem! 👏', 'Olha só! 😮'];
+                        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                        addMessage(currentNeighborhood, randomReply, randomUser);
+                    }, 1500 + Math.random() * 2000);
+                }, 500);
+                return;
+            }
+
+            // Send text only
+            addMessage(currentNeighborhood, text);
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+
+            if (Math.random() > 0.5) {
+                setTimeout(() => {
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        const replies = [
+                            'Concordo! 👍', 'Boa ideia!', 'Verdade!', 'Haha, boa! 😂',
+                            'Interessante...', 'Não sabia disso!', 'Valeu pela dica!', 'Também acho!',
+                            'Que legal! 🎉', 'Show de bola! ⚽'
+                        ];
+                        const randomUser = demoUsers[Math.floor(Math.random() * demoUsers.length)];
+                        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                        addMessage(currentNeighborhood, randomReply, randomUser);
+                    }, 1500 + Math.random() * 2000);
+                }, 500);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // ===== NEIGHBORHOOD SWITCHING =====
+        document.querySelectorAll('.neighborhood-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const nb = item.dataset.neighborhood;
+                if (nb === currentNeighborhood) return;
+
+                document.querySelectorAll('.neighborhood-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                currentNeighborhood = nb;
+                const info = neighborhoods[nb];
+                chatTitle.textContent = `${info.icon} ${info.name}`;
+                chatSubtitle.textContent = `Sala de bate-papo do ${info.name}`;
+
+                loadMessages(nb);
+
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+            });
+        });
+
+        // ===== EMOJI PICKER =====
+        emojiToggle.addEventListener('click', () => {
+            emojiPicker.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.emoji-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                messageInput.value += btn.textContent;
+                messageInput.focus();
+                emojiPicker.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!emojiPicker.contains(e.target) && e.target !== emojiToggle) {
+                emojiPicker.classList.remove('active');
+            }
+        });
+
+        // ===== CLEAR CHAT =====
+        clearChat.addEventListener('click', () => {
+            if (confirm('Limpar todas as mensagens desta sala?')) {
+                clearMessages(currentNeighborhood);
+                loadMessages(currentNeighborhood);
+                showToast('Chat limpo!', '🗑️');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.add('open');
+            overlay.classList.add('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+
+        // ===== TYPING INDICATOR =====
+        function showTyping() {
+            typingIndicator.classList.add('active');
+            scrollToBottom();
+        }
+
+        function hideTyping() {
+            typingIndicator.classList.remove('active');
+        }
+
+        // ===== DEMO MESSAGES =====
+        function startDemoMessages() {
+            const demoMessages = [
+                { nb: 'realengo', text: 'Alguém sabe se o mercado da esquina está aberto hoje?', author: 'Carlos', delay: 3000 },
+                { nb: 'bangu', text: 'Bom dia, galera! 🌞', author: 'Ana', delay: 5000 },
+                { nb: 'realengo', text: 'Acho que sim, vi aberto cedo!', author: 'Maria', delay: 7000 },
+                { nb: 'campo-grande', text: 'Alguém viu o cachorro que sumiu na rua 15?', author: 'Pedro', delay: 10000 },
+                { nb: 'santa-cruz', text: 'Praia tá lotada hoje! 🏖️', author: 'João', delay: 12000 },
+                { nb: 'realengo', text: 'Valeu, Maria! Vou passar lá depois.', author: 'Carlos', delay: 15000 },
+                { nb: 'bangu', text: 'Alguém quer marcar um futebol sábado? ⚽', author: 'Lucas', delay: 18000 },
+                { nb: 'campo-grande', text: 'Cuidado com o trânsito na Avenida Brasil, tá complicado!', author: 'Fernanda', delay: 22000 },
+            ];
+
+            demoMessages.forEach(({ nb, text, author, delay }) => {
+                setTimeout(() => {
+                    if (Math.random() > 0.3) {
+                        addMessage(nb, text, author);
+                    }
+                }, delay);
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const nbs = Object.keys(neighborhoods);
+                    const nb = nbs[Math.floor(Math.random() * nbs.length)];
+                    const msgs = [
+                        'Boa tarde a todos! 👋', 'Alguém sabe do tempo para amanhã?',
+                        'Vim aqui só dar um oi! 😊', 'Recomendo o pastel da esquina, tá top!',
+                        'Cuidado com os buracos na rua principal!', 'Alguém viu o ônibus 485 passar?',
+                        'Final de semana chegando! 🎉', 'Bom dia, vizinhança! ☕',
+                        'Alguém tem indicação de pedreiro?', 'Tá rolando festa no clube sábado!'
+                    ];
+                    const user = demoUsers[Math.floor(Math.random() * demoUsers.length)];
+                    const msg = msgs[Math.floor(Math.random() * msgs.length)];
+                    addMessage(nb, msg, user);
+                }
+            }, 30000);
+        }
+
+        // ===== STORAGE SYNC (cross-tab) =====
+        window.addEventListener('storage', (e) => {
+            if (e.key && e.key.startsWith('chat_')) {
+                const nb = e.key.replace('chat_', '');
+                if (nb === currentNeighborhood) {
+                    loadMessages(nb);
+                } else {
+                    unreadCounts[nb]++;
+                    updateBadge(nb);
+                }
+            }
+        });
+
+        // ===== INIT =====
+        const savedUser = sessionStorage.getItem('chatUser');
+        if (savedUser) {
+            nicknameInput.value = savedUser;
+        }
+
+        nicknameInput.addEventListener('input', () => {
+            sessionStorage.setItem('chatUser', nicknameInput.value);
+        });
+    </script>
+</body>
+</html>
